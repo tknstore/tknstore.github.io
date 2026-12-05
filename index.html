@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="TokenStore stores vision tokens alongside KV caches to speed up VLM serving for video agents.">
+  <meta name="keywords" content="TokenStore, VLM serving, vision tokens, KV cache, video agents">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Anonymous submission: keep the page out of search engines. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>TokenStore: Reusing Vision Tokens for Fast and Efficient VLM Serving</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+
+  <style>
+    .video-placeholder {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      background: #f5f5f5;
+      border: 2px dashed #dbdbdb;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7a7a7a;
+      font-family: 'Google Sans', sans-serif;
+      font-size: 1.25rem;
+    }
+    .link-block a[disabled] {
+      pointer-events: none;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">TokenStore: Reusing Vision Tokens for Fast and Efficient VLM Serving</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Anonymous Author(s)</span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Anonymous Institution(s)</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- Paper link. -->
+              <span class="link-block">
+                <a href="#" disabled
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper (coming soon)</span>
+                </a>
+              </span>
+              <!-- Video link. -->
+              <span class="link-block">
+                <a href="#demo"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-youtube"></i>
+                  </span>
+                  <span>Demo Video</span>
+                </a>
+              </span>
+              <!-- Code link. -->
+              <span class="link-block">
+                <a href="#" disabled
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code (coming soon)</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Demo video. -->
+<section class="section" id="demo">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Demo Video</h2>
+        <!--
+          When the demo is ready, replace the placeholder below with ONE of:
+
+          (a) Self-hosted MP4 (put the file at static/videos/demo.mp4):
+          <video id="demo-video" controls playsinline width="100%">
+            <source src="./static/videos/demo.mp4" type="video/mp4">
+          </video>
+
+          (b) YouTube (unlisted) embed:
+          <div class="publication-video">
+            <iframe src="https://www.youtube.com/embed/VIDEO_ID?rel=0&amp;showinfo=0"
+                    frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+          </div>
+        -->
+        <div class="video-placeholder">Demo video coming soon</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Abstract. -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Video agents read the same stored videos many times, yet each request to a
+            vision-language model (VLM) decodes the video, runs the vision encoder, and
+            prefills the vision tokens again.
+            KV cache reuse skips prefill, but a KV cache is large and reusable only for a
+            matching prompt prefix.
+            Vision tokens are much smaller and reusable in any prompt.
+          </p>
+          <p>
+            We present TokenStore, which stores vision tokens alongside KV caches.
+            Frames without a reusable KV cache are served from their vision tokens,
+            skipping video decoding and the vision encoder.
+            For frames with a reusable KV cache, a scheduler splits the work between
+            fetching the KV cache and recomputing it from vision tokens to minimize
+            time-to-first-token (TTFT).
+            A capacity allocator divides storage between the two according to the workload.
+            Implemented on vLLM, TokenStore lowers TTFT and raises throughput over a
+            KV cache store alone, especially on slow links.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>
+            This website is adapted from the
+            <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> template
+            and licensed under a <a rel="license"
+            href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons
+            Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
