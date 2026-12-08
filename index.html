@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="description"
-        content="TokenStore stores vision tokens alongside KV caches to speed up VLM serving for video agents.">
+        content="TokenStore stores vision tokens alongside KV caches and serves VLM requests from both.">
   <meta name="keywords" content="TokenStore, VLM serving, vision tokens, KV cache, video agents">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Anonymous submission: keep the page out of search engines. -->
@@ -46,6 +46,23 @@
       border-radius: 8px;
       background: #0b0f14;
       display: block;
+    }
+    .paper-figure {
+      margin: 0 auto 2.5rem auto;
+    }
+    .paper-figure.is-narrow {
+      max-width: 620px;
+    }
+    .paper-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .paper-figure figcaption {
+      margin-top: 0.75rem;
+      color: #4a4a4a;
+      font-size: 0.95rem;
+      text-align: left;
     }
     .link-block a[disabled] {
       pointer-events: none;
@@ -144,25 +161,90 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Video agents read the same stored videos many times, yet each request to a
-            vision-language model (VLM) decodes the video, runs the vision encoder, and
-            prefills the vision tokens again.
-            KV cache reuse skips prefill, but a KV cache is large and reusable only for a
-            matching prompt prefix.
-            Vision tokens are much smaller and reusable in any prompt.
+            Vision-language models (VLMs) are increasingly deployed for video understanding,
+            and the rise of video agents has made efficient VLM serving an important systems
+            problem.
+            With many concurrent users and agents, requests frequently re-read the same video
+            frames, which makes reuse of earlier computation central to efficient serving.
+            Existing serving systems do so with a KV cache, an embedding cache, or both.
+            However, these caches scale poorly to many concurrent users, as they are too large
+            to retain, difficult to reuse across prompts and models, and managed in isolation
+            from each other.
           </p>
           <p>
-            We present TokenStore, which stores vision tokens alongside KV caches.
-            Frames without a reusable KV cache are served from their vision tokens,
-            skipping video decoding and the vision encoder.
-            For frames with a reusable KV cache, a scheduler splits the work between
-            fetching the KV cache and recomputing it from vision tokens to minimize
-            time-to-first-token (TTFT).
-            A capacity allocator divides storage between the two according to the workload.
-            Implemented on vLLM, TokenStore lowers TTFT and raises throughput over a
-            KV cache store alone, especially on slow links.
+            Vision tokens, in contrast, are small enough to retain for many users and reusable
+            across prompts and models.
+            We present TokenStore, a system that stores vision tokens alongside KV caches and
+            serves VLM requests from both.
+            TokenStore manages the two together, dividing storage capacity between them as the
+            workload shifts and deciding, for each request, which KV caches to fetch and which
+            to recompute from vision tokens.
+            Integrated into vLLM and evaluated on four video workloads, TokenStore lowers the
+            mean time to first token (TTFT) by up to 45.6% and sustains up to 1.9&times; the
+            goodput of the best baseline, and it reaches the same hit rate with up to
+            7&times; less storage capacity.
           </p>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Overview. -->
+<section class="section" id="overview">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">System Overview</h2>
+        <figure class="paper-figure is-narrow">
+          <img src="./static/images/overview.png" alt="TokenStore overview: the serving engine with the scheduler, KV loader, and per-model map, and the store with a KV partition and a token partition divided by the capacity allocator.">
+          <figcaption>
+            TokenStore overview.
+            &#9312; Lookup splits the frames of a request into KV hits, token hits, and misses.
+            &#9313; KV hits fetch part of the KV cache and recompute the rest from tokens.
+            &#9314; Token hits read tokens through a per-model map.
+            &#9315; Misses are materialized and written back.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Results. -->
+<section class="section" id="results">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full">
+        <h2 class="title is-3">Results</h2>
+
+        <figure class="paper-figure">
+          <img src="./static/images/eval_load.png" alt="Mean TTFT and share of requests within the SLO versus arrival rate on four workloads, for vLLM, LMCache, LMCache + Emb, Cake, and TokenStore.">
+          <figcaption>
+            Mean TTFT (top) and share of requests within the SLO (bottom) versus arrival rate
+            at 10&nbsp;Gbps.
+            &#9661;: goodput.
+            The numbers in each panel give the goodput of TokenStore in requests/s and its
+            ratio to LMCache and to LMCache + Emb.
+          </figcaption>
+        </figure>
+
+        <figure class="paper-figure">
+          <img src="./static/images/eval_capacity.png" alt="Mean TTFT on Single and share of frames served from the store versus storage capacity on four workloads.">
+          <figcaption>
+            (a) Mean TTFT of Single and (b)&ndash;(e) share of frames served from the store
+            versus capacity.
+          </figcaption>
+        </figure>
+
+        <figure class="paper-figure is-narrow">
+          <img src="./static/images/eval_cost.png" alt="Cost saving over vLLM versus questions per video per month, and cost per question by item at 30 questions per month.">
+          <figcaption>
+            Cost savings over vLLM.
+            (a) Saving versus questions per video per month, with the break-even point.
+            (b) Cost by item.
+          </figcaption>
+        </figure>
       </div>
     </div>
   </div>
