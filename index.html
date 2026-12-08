@@ -33,6 +33,20 @@
       font-family: 'Google Sans', sans-serif;
       font-size: 1.25rem;
     }
+    .demo-setup {
+      color: #4a4a4a;
+      margin-bottom: 1.5rem;
+    }
+    .demo-title {
+      margin-top: 2rem;
+      margin-bottom: 0.75rem !important;
+      font-family: 'Google Sans', sans-serif;
+    }
+    .demo-video {
+      border-radius: 8px;
+      background: #0b0f14;
+      display: block;
+    }
     .link-block a[disabled] {
       pointer-events: none;
       opacity: 0.6;
@@ -101,21 +115,22 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Demo Video</h2>
-        <!--
-          When the demo is ready, replace the placeholder below with ONE of:
+        <p class="demo-setup">
+          TokenStore versus vLLM + LMCache on InternVL3.5-8B over a 1&nbsp;Gbps link,
+          36 frames per request. Each panel shows the time to first token (TTFT).
+        </p>
 
-          (a) Self-hosted MP4 (put the file at static/videos/demo.mp4):
-          <video id="demo-video" controls playsinline width="100%">
-            <source src="./static/videos/demo.mp4" type="video/mp4">
-          </video>
+        <h3 class="title is-5 demo-title">Demo 1. Under background load (1.2 requests/s)</h3>
+        <video class="demo-video" controls playsinline preload="metadata" width="100%"
+               poster="./static/videos/demo1_poster.jpg">
+          <source src="./static/videos/demo1.mp4" type="video/mp4">
+        </video>
 
-          (b) YouTube (unlisted) embed:
-          <div class="publication-video">
-            <iframe src="https://www.youtube.com/embed/VIDEO_ID?rel=0&amp;showinfo=0"
-                    frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-          </div>
-        -->
-        <div class="video-placeholder">Demo video coming soon</div>
+        <h3 class="title is-5 demo-title">Demo 2. Without background load</h3>
+        <video class="demo-video" controls playsinline preload="metadata" width="100%"
+               poster="./static/videos/demo2_poster.jpg">
+          <source src="./static/videos/demo2.mp4" type="video/mp4">
+        </video>
       </div>
     </div>
   </div>
