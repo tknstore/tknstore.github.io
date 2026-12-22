@@ -166,6 +166,28 @@
           <source src="./static/videos/intro_v2.mp4" type="video/mp4">
         </video>
 
+        <div class="demo-single">
+          <h3 class="title is-5 demo-title">Demo A. Asking again about a stored video</h3>
+          <video class="demo-video" controls playsinline preload="metadata" width="100%"
+                 poster="./static/videos/demoA_poster.jpg">
+            <source src="./static/videos/demoA.mp4" type="video/mp4">
+          </video>
+          <p class="demo-caption">
+            Follow-up questions about a 53-minute video that the systems have already processed.
+          </p>
+        </div>
+
+        <div class="demo-single">
+          <h3 class="title is-5 demo-title">Demo B. Agentic workload: four agents on one GPU</h3>
+          <video class="demo-video" controls playsinline preload="metadata" width="100%"
+                 poster="./static/videos/demoB_poster.jpg">
+            <source src="./static/videos/demoB.mp4" type="video/mp4">
+          </video>
+          <p class="demo-caption">
+            Four agents ask a second question about their videos; the panels follow one of them.
+          </p>
+        </div>
+
         <p class="demo-setup is-pair">
           TokenStore versus vLLM + LMCache on InternVL3.5-8B over a 1&nbsp;Gbps link,
           36 frames per request. Each panel shows the time to first token (TTFT).
@@ -186,28 +208,6 @@
               <source src="./static/videos/demo2.mp4" type="video/mp4">
             </video>
           </div>
-        </div>
-
-        <div class="demo-single">
-          <h3 class="title is-6 demo-title">Demo 3. Asking again about a stored video</h3>
-          <video class="demo-video" controls playsinline preload="metadata" width="100%"
-                 poster="./static/videos/demo3_poster.jpg">
-            <source src="./static/videos/demo3.mp4" type="video/mp4">
-          </video>
-          <p class="demo-caption">
-            Four questions in a row about the same video, over a 10&nbsp;Gbps link.
-          </p>
-        </div>
-
-        <div class="demo-single">
-          <h3 class="title is-6 demo-title">Demo 4. Four video agents sharing one GPU</h3>
-          <video class="demo-video" controls playsinline preload="metadata" width="100%"
-                 poster="./static/videos/demo4_poster.jpg">
-            <source src="./static/videos/demo4.mp4" type="video/mp4">
-          </video>
-          <p class="demo-caption">
-            Four agents run at once; the panels follow one answering a question about a 31-minute video.
-          </p>
         </div>
       </div>
     </div>
