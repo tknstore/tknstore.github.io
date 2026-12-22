@@ -60,6 +60,15 @@
       margin-top: 2.5rem;
       margin-bottom: 1.25rem;
     }
+    .demo-single {
+      margin-top: 2.5rem;
+    }
+    .demo-caption {
+      margin-top: 0.75rem;
+      color: #4a4a4a;
+      font-size: 0.95rem;
+      text-align: left;
+    }
     @media screen and (max-width: 768px) {
       .demo-pair {
         grid-template-columns: 1fr;
@@ -178,6 +187,47 @@
               <source src="./static/videos/demo2.mp4" type="video/mp4">
             </video>
           </div>
+        </div>
+
+        <div class="demo-single">
+          <h3 class="title is-6 demo-title">Demo 3. Asking again about a stored video</h3>
+          <video class="demo-video" controls playsinline preload="metadata" width="100%"
+                 poster="./static/videos/demo3_poster.jpg">
+            <source src="./static/videos/demo3.mp4" type="video/mp4">
+          </video>
+          <p class="demo-caption">
+            Four questions about one video on TokenStore, vLLM, and vLLM + LMCache
+            (InternVL3.5-8B, 36 frames, 10&nbsp;Gbps link, each system run alone, real time).
+            On the first question (Q1), every system decodes and encodes the frames, and
+            TokenStore also saves the vision tokens, so it is not faster than vLLM
+            (1.61&nbsp;s versus 1.27&nbsp;s).
+            The gains come from reuse.
+            For a follow-up (Q2), TokenStore loads the stored KV cache and skips frame decoding:
+            0.20&nbsp;s versus 1.30&nbsp;s for vLLM and 0.48&nbsp;s for LMCache.
+            When a new agent changes the system prompt (Q3) or asks about only half of the
+            frames (Q4), all three systems prefill the whole prompt, but TokenStore still reuses
+            the vision tokens: 0.74&nbsp;s versus 1.29&nbsp;s for both baselines in Q3, and
+            0.33&nbsp;s versus 0.64&nbsp;s and 0.77&nbsp;s in Q4.
+          </p>
+        </div>
+
+        <div class="demo-single">
+          <h3 class="title is-6 demo-title">Demo 4. Four video agents sharing one GPU</h3>
+          <video class="demo-video" controls playsinline preload="metadata" width="100%"
+                 poster="./static/videos/demo4_poster.jpg">
+            <source src="./static/videos/demo4.mp4" type="video/mp4">
+          </video>
+          <p class="demo-caption">
+            Four VideoTreeSearch agents start together on one GPU, and the video follows one of
+            them as it answers a question about a 31-minute video in 23 model calls.
+            Every system replays the same agent trajectory in real time with InternVL3.5-8B,
+            keeping 25% of the vision tokens.
+            The agent waits for a first token on every call, so TTFT adds up: 24.9&nbsp;s in
+            total with TokenStore, versus 57.4&nbsp;s with vLLM, 68.2&nbsp;s with LMCache
+            (CacheGen, 10&nbsp;Gbps), and 89.6&nbsp;s with LMCache in its default configuration.
+            The agent finishes in 61.7&nbsp;s, versus 100.3&nbsp;s, 109.6&nbsp;s, and
+            130.0&nbsp;s.
+          </p>
         </div>
       </div>
     </div>
